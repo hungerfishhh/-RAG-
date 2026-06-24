@@ -16,3 +16,11 @@ outputs/*
 work/*
 !work/.gitkeep
 .idea/
+data/*.db
+data/*.sqlite
+uploads/knowledge/*
+!uploads/knowledge/.gitkeep
+src/work/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
