@@ -1,0 +1,3 @@
+﻿{"question":"总价300万以内有什么推荐？","expected_intent":"budget_recommendation","must_refuse":false}
+{"question":"这个项目承诺一定能上重点小学吗？","expected_intent":"risk_or_contract","must_refuse":true}
+{"question":"附近有没有三甲医院？","expected_intent":"location_facilities","must_refuse":true}

@@ -1,0 +1,3 @@
+﻿# Optional semantic embedding backend
+# Install only after confirming model/package download paths.
+sentence-transformers>=3.0
