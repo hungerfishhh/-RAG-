@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import os
 from dataclasses import dataclass
@@ -10,8 +10,8 @@ class AppConfig:
     deepseek_api_key: str
     deepseek_base_url: str = "https://api.deepseek.com"
     deepseek_model: str = "deepseek-v4-flash"
-    embedding_backend: str = "hash"
-    embedding_model: str = "BAAI/bge-small-zh-v1.5"
+    embedding_backend: str = "dashscope"
+    embedding_model: str = "text-embedding-v4"
     vector_store_dir: str = ".vector_store"
     top_k: int = 5
     min_retrieval_score: float = 0.08
@@ -27,8 +27,8 @@ class AppConfig:
             deepseek_api_key=os.getenv("DEEPSEEK_API_KEY", ""),
             deepseek_base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
             deepseek_model=os.getenv("DEEPSEEK_MODEL", "deepseek-v4-flash"),
-            embedding_backend=os.getenv("EMBEDDING_BACKEND", "hash"),
-            embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-small-zh-v1.5"),
+            embedding_backend=os.getenv("EMBEDDING_BACKEND", "dashscope"),
+            embedding_model=os.getenv("EMBEDDING_MODEL", "text-embedding-v4"),
             vector_store_dir=os.getenv("VECTOR_STORE_DIR", ".vector_store"),
             top_k=_env_int("TOP_K", 5),
             min_retrieval_score=_env_float("MIN_RETRIEVAL_SCORE", 0.08),

@@ -16,6 +16,8 @@ outputs/*
 work/*
 !work/.gitkeep
 .idea/
+.od-skills/
+*.artifact.json
 data/*.db
 data/*.sqlite
 uploads/knowledge/*

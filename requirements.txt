@@ -1,4 +1,4 @@
-﻿streamlit>=1.36
+streamlit>=1.36
 fastapi>=0.115
 openai>=1.40
 numpy>=1.26
@@ -7,3 +7,5 @@ openpyxl>=3.1
 pypdf>=4.2
 python-docx>=1.1
 pytest>=8.2
+langchain-community>=0.2
+dashscope>=1.20

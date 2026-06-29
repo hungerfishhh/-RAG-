@@ -12,9 +12,11 @@ def test_init_db_seeds_core_business_data(tmp_path: Path):
         users = connection.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         properties = connection.execute("SELECT COUNT(*) FROM properties").fetchone()[0]
         units = connection.execute("SELECT COUNT(*) FROM units").fetchone()[0]
+        property_name = connection.execute("SELECT name FROM properties WHERE id = 1").fetchone()["name"]
 
     assert users == 3
-    assert properties == 2
+    assert properties == 1
+    assert property_name == "奥瑞天境"
     assert units == 3
 
 

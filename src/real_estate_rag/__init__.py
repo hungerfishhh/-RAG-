@@ -1,1 +1,1 @@
-﻿"""Core modules for the RealEstateRAGSales demo."""
+﻿"""Core modules for the AureliaSkylineRAGSales demo."""

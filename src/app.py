@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from pathlib import Path
 import sys
@@ -44,7 +44,9 @@ def main() -> None:
     if not config.deepseek_api_key:
         st.warning("未检测到 DEEPSEEK_API_KEY。可以先构建知识库；聊天回答需要在 .env 或环境变量中配置 API Key。")
     if rag.embedder.using_hash_backend:
-        st.info("当前使用无需下载的哈希检索。若要提升中文语义检索效果，请在确认模型下载路径后启用 sentence-transformers。")
+        st.info("当前使用离线哈希检索。生产环境请配置 DASHSCOPE_API_KEY，并使用 EMBEDDING_BACKEND=dashscope / text-embedding-v4。")
+    else:
+        st.success(f"当前使用语义嵌入模型：{rag.embedder.active_backend} / {config.embedding_model}")
 
     with st.sidebar:
         st.header("知识库")
@@ -56,6 +58,7 @@ def main() -> None:
         rebuild = st.button("构建 / 刷新知识库", type="primary")
         st.divider()
         st.metric("当前片段数", rag.store.count())
+        st.caption(f"回答模型: {config.deepseek_model} | 嵌入: {rag.embedder.active_backend} / {config.embedding_model}")
         st.caption(f"Prompt: {config.prompt_version} | TopK: {config.top_k} | 证据阈值: {config.min_retrieval_score}")
         if st.button("清空知识库"):
             rag.reset()

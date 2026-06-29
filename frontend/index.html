@@ -3,7 +3,366 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RealEstateRAGSales</title>
+    <title>AureliaSkylineRAGSales</title>
+    <style>
+      :root {
+        --aurelia-ink: #20160a;
+        --aurelia-ink-soft: #6f5b36;
+        --aurelia-gold: #b88a2c;
+        --aurelia-gold-deep: #725017;
+        --aurelia-gold-light: #f5df9a;
+        --aurelia-field: rgba(255, 252, 241, 0.88);
+        --aurelia-line: rgba(171, 128, 43, 0.28);
+        --aurelia-focus: rgba(184, 138, 44, 0.42);
+      }
+
+      body .real-login {
+        overflow: hidden;
+        grid-template-columns: minmax(0, 620px) minmax(360px, 430px);
+        justify-content: center;
+        align-content: center;
+        justify-items: stretch;
+        column-gap: clamp(32px, 5vw, 72px);
+        row-gap: 34px;
+        padding-inline: max(32px, calc((100vw - 1180px) / 2));
+        background:
+          radial-gradient(circle at 18% 7%, rgba(255, 239, 189, 0.52), transparent 28%),
+          radial-gradient(circle at 86% 18%, rgba(154, 109, 32, 0.24), transparent 34%),
+          linear-gradient(135deg, #fbfaf4 0%, #eef3ed 44%, #f4ead4 100%);
+      }
+
+      body .real-login::before {
+        width: 62vw;
+        background:
+          linear-gradient(112deg, transparent 0 40%, rgba(255, 255, 255, 0.52) 48%, transparent 57%),
+          radial-gradient(circle at 32% 24%, rgba(205, 156, 55, 0.2), transparent 26%);
+        opacity: 0.72;
+        animation: aurelia-gold-sheen 9s cubic-bezier(0.2, 0, 0, 1) infinite alternate;
+      }
+
+      body .real-login::after {
+        border-color: rgba(161, 118, 33, 0.16);
+        box-shadow: inset 0 0 96px rgba(255, 238, 183, 0.14);
+      }
+
+      body .real-login .real-login-hero {
+        padding-top: 0;
+        max-width: 620px;
+      }
+
+      body .real-login .real-login-hero::before {
+        content: "";
+        display: block;
+        width: clamp(118px, 13vw, 172px);
+        aspect-ratio: 1;
+        margin-bottom: clamp(16px, 2vw, 24px);
+        border: 1px solid rgba(186, 139, 45, 0.32);
+        border-radius: 24px;
+        background:
+          linear-gradient(145deg, rgba(255, 248, 219, 0.16), rgba(57, 34, 7, 0.04)),
+          url("/aurelia-skyline-icon.png") center / cover no-repeat;
+        box-shadow:
+          0 20px 44px rgba(75, 48, 14, 0.18),
+          inset 0 1px 0 rgba(255, 246, 213, 0.5);
+        transform: translate3d(0, 0, 0);
+        animation: aurelia-original-in 560ms cubic-bezier(0.2, 0, 0, 1) both;
+      }
+
+      body .real-login .real-login-hero .login-brand-mark {
+        display: none;
+        position: absolute;
+        top: calc(clamp(104px, 11vw, 140px) * -0.88);
+        left: clamp(54px, 8vw, 128px);
+        width: clamp(104px, 11vw, 150px);
+        height: clamp(104px, 11vw, 150px);
+        color: transparent;
+        background: url("/aurelia-skyline-icon.png") center / contain no-repeat;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        filter: drop-shadow(0 18px 30px rgba(101, 66, 16, 0.22));
+        transform: translate3d(0, 0, 0);
+        animation: aurelia-crest-in 520ms cubic-bezier(0.2, 0, 0, 1) both;
+      }
+
+      body .real-login .real-login-hero .login-brand-mark + p {
+        margin-bottom: 12px;
+        color: var(--aurelia-gold-deep);
+        font-family: Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", "Songti SC", serif;
+        font-size: 0;
+        font-weight: 500;
+        letter-spacing: 0.34em;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      body .real-login .real-login-hero .login-brand-mark + p::before {
+        content: "AURELIA SKYLINE";
+        display: inline-block;
+        font-size: clamp(14px, 1.05vw, 19px);
+        transform: scaleY(1.06);
+        background: linear-gradient(92deg, #5c3d10 0%, #b8892b 42%, #f3dda0 53%, #8b641f 78%, #2e1e09 100%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: aurelia-type-gild 7s ease-in-out infinite alternate;
+      }
+
+      body .real-login .real-login-hero h1 {
+        max-width: min(760px, 95vw);
+        color: var(--aurelia-ink);
+        font-size: clamp(28px, 3.25vw, 54px);
+        letter-spacing: -0.025em;
+        text-shadow: 0 1px 0 rgba(255, 246, 215, 0.8), 0 20px 52px rgba(93, 64, 22, 0.16);
+        text-wrap: balance;
+        white-space: nowrap;
+      }
+
+      body .real-login .real-login-hero > span {
+        color: var(--aurelia-ink-soft);
+      }
+
+      body .real-login .login-signal-grid article,
+      body .real-login .real-login-card {
+        border-color: var(--aurelia-line);
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 250, 235, 0.74)),
+          linear-gradient(180deg, rgba(246, 224, 161, 0.18), transparent 42%);
+        box-shadow: 0 24px 64px rgba(73, 48, 15, 0.13);
+      }
+
+      body .real-login .login-signal-grid article {
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+      }
+
+      body .real-login .login-signal-grid article:hover {
+        border-color: rgba(166, 123, 36, 0.42);
+        box-shadow: 0 24px 56px rgba(73, 48, 15, 0.16);
+        transform: translateY(-2px);
+      }
+
+      body .real-login .real-login-card::before {
+        height: 3px;
+        background: linear-gradient(90deg, #1f5d49 0%, #b98a2c 48%, #f4dfa0 100%);
+      }
+
+      body .real-login .real-login-card {
+        width: min(430px, 100%);
+        justify-self: end;
+      }
+
+      body .real-login .login-card-header span {
+        color: var(--aurelia-gold-deep);
+        letter-spacing: 0.08em;
+      }
+
+      body .real-login .login-card-header h2 {
+        color: var(--aurelia-ink);
+        letter-spacing: -0.018em;
+      }
+
+      body .real-login .login-card-header p,
+      body .real-login .login-card label {
+        color: var(--aurelia-ink-soft);
+      }
+
+      body .real-login input {
+        background: var(--aurelia-field);
+        border-color: rgba(153, 116, 41, 0.22);
+        color: var(--aurelia-ink);
+        transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+      }
+
+      body .real-login input:hover {
+        border-color: rgba(153, 116, 41, 0.38);
+      }
+
+      body .real-login input:focus-visible,
+      body .real-login .login-submit:focus-visible {
+        outline: 3px solid var(--aurelia-focus);
+        outline-offset: 3px;
+      }
+
+      body .real-login input:focus {
+        border-color: var(--aurelia-gold);
+        box-shadow: 0 0 0 4px rgba(184, 138, 44, 0.12);
+      }
+
+      body .real-login .global-error,
+      body .real-login .error-text {
+        border-color: rgba(155, 65, 32, 0.34);
+        background: rgba(255, 242, 232, 0.9);
+        color: #7b2f18;
+      }
+
+      body .real-login .login-submit {
+        background: linear-gradient(110deg, #684815 0%, #b98a2c 43%, #f4dfa0 52%, #7b5a1d 100%);
+        background-size: 220% 100%;
+        box-shadow: 0 18px 34px rgba(117, 80, 23, 0.22);
+        color: #fffdf5;
+        text-shadow: 0 1px 0 rgba(66, 42, 11, 0.2);
+        transition: transform 160ms ease, box-shadow 160ms ease, background-position 320ms ease, opacity 160ms ease;
+      }
+
+      body .real-login .login-submit:hover:not(:disabled) {
+        background-position: 100% 0;
+        box-shadow: 0 22px 42px rgba(117, 80, 23, 0.28);
+        transform: translateY(-1px);
+      }
+
+      body .real-login .login-submit:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      body .real-login .login-submit:disabled {
+        cursor: wait;
+        opacity: 0.72;
+        transform: none;
+      }
+
+      body .real-login .login-card-footer span {
+        border-color: rgba(180, 135, 46, 0.3);
+        background: rgba(255, 250, 235, 0.72);
+        color: var(--aurelia-ink-soft);
+      }
+
+      @keyframes aurelia-gold-sheen {
+        from { opacity: 0.42; transform: translate3d(-2%, -1%, 0) scale(1); }
+        to { opacity: 0.78; transform: translate3d(2%, 1%, 0) scale(1.025); }
+      }
+
+      @keyframes aurelia-crest-in {
+        from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.97); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      @keyframes aurelia-original-in {
+        from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.98); }
+        to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      @keyframes aurelia-type-gild {
+        from { background-position: 0% 50%; }
+        to { background-position: 100% 50%; }
+      }
+
+      @media (max-width: 980px) {
+        body .real-login {
+          grid-template-columns: minmax(0, 680px);
+          justify-items: center;
+          align-content: start;
+          min-height: 100vh;
+          padding: clamp(28px, 7vw, 56px);
+          padding-top: clamp(96px, 16vw, 124px);
+        }
+
+        body .real-login .real-login-hero,
+        body .real-login .real-login-card {
+          width: min(100%, 680px);
+          max-width: 680px;
+          justify-self: center;
+        }
+
+        body .real-login .real-login-hero {
+          padding-top: 0;
+        }
+
+        body .real-login .real-login-hero .login-brand-mark {
+          top: -86px;
+          left: 50%;
+          width: 102px;
+          height: 102px;
+          transform: translate3d(-50%, 0, 0);
+          animation: aurelia-crest-in-mobile 520ms cubic-bezier(0.2, 0, 0, 1) both;
+        }
+
+        body .real-login .real-login-hero .login-brand-mark + p,
+        body .real-login .real-login-hero h1,
+        body .real-login .real-login-hero > span {
+          text-align: center;
+          margin-inline: auto;
+        }
+
+        body .real-login .login-signal-grid {
+          justify-content: center;
+        }
+
+        body .real-login .real-login-hero::before {
+          justify-self: center;
+          margin-inline: auto;
+        }
+      }
+
+      @media (max-width: 760px) {
+        body .real-login {
+          overflow-y: auto;
+        }
+
+        body .real-login .real-login-hero {
+          padding-top: 0;
+        }
+
+        body .real-login .real-login-hero .login-brand-mark {
+          top: -76px;
+          left: 50%;
+          width: 96px;
+          height: 96px;
+          transform: translate3d(-50%, 0, 0);
+          animation: aurelia-crest-in-mobile 520ms cubic-bezier(0.2, 0, 0, 1) both;
+        }
+
+        body .real-login .real-login-hero .login-brand-mark + p,
+        body .real-login .real-login-hero h1,
+        body .real-login .real-login-hero > span {
+          text-align: center;
+          margin-inline: auto;
+        }
+
+        body .real-login .real-login-hero::before {
+          width: min(148px, 42vw);
+          margin-inline: auto;
+        }
+
+        body .real-login .real-login-hero h1 {
+          font-size: clamp(26px, 7vw, 34px);
+          white-space: nowrap;
+        }
+      }
+
+      @keyframes aurelia-crest-in-mobile {
+        from { opacity: 0; transform: translate3d(-50%, 10px, 0) scale(0.97); }
+        to { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
+      }
+
+      @media (max-width: 390px) {
+        body .real-login .real-login-hero h1 {
+          font-size: clamp(23px, 6.5vw, 28px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body .real-login::before,
+        body .real-login .real-login-hero::before,
+        body .real-login .real-login-hero .login-brand-mark,
+        body .real-login .real-login-hero .login-brand-mark + p::before {
+          animation: none;
+        }
+
+        body .real-login .login-signal-grid article,
+        body .real-login input,
+        body .real-login .login-submit {
+          transition: none;
+        }
+
+        body .real-login .login-signal-grid article:hover,
+        body .real-login .login-submit:hover:not(:disabled),
+        body .real-login .login-submit:active:not(:disabled) {
+          transform: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
